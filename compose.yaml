@@ -1,0 +1,16 @@
+services:
+  webserver:
+    image: nginx:1.25-alpine
+    container_name: distro-web-v1.0
+    ports:
+      - "80:80"
+    volumes:
+      - ./web:/usr/share/nginx/html:ro   # mount your local website folder
+      - ./config/nginx.conf:/etc/nginx/conf.d/default.conf:ro  # custom config (optional)
+    restart: unless-stopped
+    networks:
+      distro-web-net: {}
+
+networks:
+  distro-web-net:
+    external: true
